@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Portal</title>
+    <!-- Incluye el CSS personalizado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Incluye Google Fonts para Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Incluye Phosphor Icons para íconos modernos -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="ph ph-chart-polar"></i>
+            <span>Data Platform</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="{{ url_for('dashboard.index') }}" class="{% if request.endpoint == 'dashboard.index' %}active{% endif %}">
+                    <i class="ph ph-squares-four"></i> Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('etl.upload_file') }}" class="{% if request.endpoint == 'etl.upload_file' %}active{% endif %}">
+                    <i class="ph ph-upload-simple"></i> Carga de Datos
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <!-- Barra superior opcional -->
+        <header class="topbar">
+            <h3 style="margin:0; color: var(--text-secondary); font-weight: 500;">
+                {% block page_title %}Inicio{% endblock %}
+            </h3>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Bloque para mostrar mensajes de éxito o error (Flask Flash) -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Bloque principal de contenido (lo llenan las otras plantillas) -->
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Dashboard Analítico{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h2>Visualización de Datos</h2>
+        <span style="color: var(--text-secondary); font-size: 0.9rem;">Powered by Power BI</span>
+    </div>
+    
+    <iframe class="powerbi-container"
+            title="prueba" 
+            src="https://app.powerbi.com/view?r=eyJrIjoiMDQ0YzQ4YjUtNWU1NC00MTYyLTk4ZjMtZTcxOWNhZDRiMmIwIiwidCI6IjhkMzY4MzZlLTZiNzUtNGRlNi1iYWI5LTVmNGIxNzc1NDI3ZiIsImMiOjR9" 
+            frameborder="0" 
+            allowFullScreen="true">
+    </iframe>
+</div>
+{% endblock %}

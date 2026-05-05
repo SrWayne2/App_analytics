@@ -1,0 +1,30 @@
+# Archivo de servicio de Systemd para correr Gunicorn en segundo plano (Ubuntu 20.04)
+# Por lo general, este archivo se copia a /etc/systemd/system/analytics_app.service
+# Luego se activan los comandos: sudo systemctl enable analytics_app && sudo systemctl start analytics_app
+
+[Unit]
+Description=Servicio Gunicorn para la aplicación Flask Analytics
+After=network.target
+
+[Service]
+# Usuario y grupo bajo el cual correrá el servicio (cambiar 'usuario' por el nombre en Ubuntu)
+User=multidae
+Group=multidae
+
+# Ruta al directorio del proyecto (donde está el archivo run.py o wsgi.py)
+WorkingDirectory=/home/multidae/momento3app
+
+# Variables de entorno (Puedes configurar las de SQL Server aquí)
+Environment="PATH=/home/multidae/momento3app/venv/bin"
+Environment="SECRET_KEY=tu_super_secreto_para_produccion"
+Environment="DB_SERVER=tu_azure_sql_server.database.windows.net"
+Environment="DB_NAME=AnalyticsDB"
+Environment="DB_USER=sa"
+Environment="DB_PASSWORD=TuContraseñaFuerte123!"
+
+# Comando para iniciar gunicorn (usando el entorno virtual si lo hay)
+# 3 workers es una buena configuración inicial para servidores de tamaño pequeño/mediano
+ExecStart=/home/multidae/momento3app/venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 run:app
+
+[Install]
+WantedBy=multi-user.target

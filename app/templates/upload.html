@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Carga y Procesamiento de Datos (ETL){% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>Cargar Archivo de Origen</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 25px;">
+        Sube un archivo en formato Excel (.xlsx), texto (.txt) o separado por comas (.csv). 
+        El sistema procesará los datos mediante Pandas y los cargará automáticamente a la base de datos SQL Server.
+    </p>
+
+    <!-- Formulario de subida de archivos (enctype="multipart/form-data" es crucial) -->
+    <form action="{{ url_for('etl.upload_file') }}" method="POST" enctype="multipart/form-data">
+        
+        <div class="form-group">
+            <label for="file">Seleccionar archivo</label>
+            <input type="file" name="file" id="file" class="form-control" required accept=".csv, .txt, .xlsx">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+            <i class="ph ph-upload-simple" style="margin-right: 5px;"></i> Procesar y Cargar a Base de Datos
+        </button>
+    </form>
+</div>
+
+<div class="card" style="max-width: 600px; margin: 20px auto 0 auto;">
+    <h3 style="font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Instrucciones</h3>
+    <ul style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; padding-left: 20px;">
+        <li>El archivo no debe exceder el tamaño límite permitido por el servidor.</li>
+        <li>La primera fila del archivo se tomará como los encabezados (nombres de columnas) de la tabla en SQL Server.</li>
+        <li>El nombre de la tabla en base de datos será exactamente igual al nombre del archivo que subas (sin la extensión).</li>
+        <li>Si la tabla ya existe, <strong>se reemplazará por completo</strong> (Drop & Create).</li>
+    </ul>
+</div>
+{% endblock %}

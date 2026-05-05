@@ -1,0 +1,8 @@
+Flask
+Werkzeug
+pandas
+SQLAlchemy
+pyodbc
+gunicorn
+openpyxl
+python-dotenv
